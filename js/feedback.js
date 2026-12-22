@@ -1,11 +1,7 @@
-import { EMAILJS } from "./config.js";
-
-emailjs.init({ publicKey: EMAILJS.publicKey });
+import { API } from "./config.js";
 
 function addToQuickFind() {
     document.getElementById("sendFeedbackButton").classList.add('hidden');
-    const name = 'TLMP feedback';
-    const title = `Totally Legit Movie Player (feedback)`;
     const message = document.getElementById("feedback").value.trim();
 
     if (!message) {
@@ -14,15 +10,14 @@ function addToQuickFind() {
         return;
     }
 
-    const templateParams = {
-        name: name,
-        title: title,
-        message: message
-    };
-
-    emailjs.send(EMAILJS.service, EMAILJS.template, templateParams).then(
-        (response) => {
-            console.log("Feedback sent successfully!", response.status, response.text);
+    fetch(`${API}/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+    }).then(
+        async (response) => {
+            if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
+            console.log("Feedback sent successfully!", response.status);
             alert("Thank you for your feedback!");
             document.getElementById("feedback").value = '';
             document.getElementById("sendFeedbackButton").classList.remove('hidden');

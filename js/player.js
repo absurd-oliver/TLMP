@@ -1,8 +1,8 @@
 import { els, setMode } from "./dom.js";
-import { OMDB_URL, EMBED_URL, KEYS } from "./config.js";
+import { API, EMBED_URL, KEYS } from "./config.js";
 
 export async function omdb(params) {
-  const res = await fetch(`${OMDB_URL}&${new URLSearchParams(params)}`);
+  const res = await fetch(`${API}/omdb?${new URLSearchParams(params)}`);
   return res.json();
 }
 

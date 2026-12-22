@@ -7,15 +7,10 @@
     <link rel="icon" type="image/x-icon" href="./assets/favicon.png">
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="./js/init.js" defer></script>
-    <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
   </head>
   <body class="unclickable">
-    <button id="redirectButton" class="clickable">go back to landing page</button>
-    <div id="dimOverlay"></div>
-    <div id="adsWarning" data-warning="usage" class="clickable">
-    <br>
+  <div id="dimOverlay"></div>
+  <div id="adsWarning" data-warning="usage" class="clickable">
     <p class="clickable">
       ⚠️ For your safety, please enable an 
       <a href="https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh?utm_source=item-share-cb" class="clickable">ad blocker</a> 
@@ -23,59 +18,59 @@
       <a href="https://chromewebstore.google.com/detail/aefkmifgmaafnojlojpnekbpbmjiiogg?utm_source=item-share-cb" class="clickable">popup blocker</a> 
       before watching.
     </p>
-    <button class="clickable">acknowledge to use site (click)</button>
-    <br>
+    <button class="clickable">acknowledge to use site</button>
+    <button id="permaAcknowledgeButton" class="quiet clickable">don’t show again</button>
   </div>
-    <input type="text" id="showInput" placeholder="Show or Movie name" class="segoeUIfont"/>
-    <span style="font-size: 0.7em;">(if this doesn't work, try clearing cookies at the bottom of the page)</span>
-    <label><input type="checkbox" id="modeToggle"/>Movie Mode</label>
-    <div id="tvControls">
-      <input type="number" id="seasonInput" min="1" placeholder="Season" class="segoeUIfont"/>
-      <input type="number" id="episodeInput"  min="1" placeholder="Episode" class="segoeUIfont"/>
+
+  <header>
+    <strong class="brand">TLMP</strong>
+    <div class="search">
+      <input type="text" id="showInput" placeholder="Show or movie name" />
+      <label><input type="checkbox" id="modeToggle" />Movie</label>
+      <button id="findButton">Find</button>
     </div>
-    <div id="prevNextButtons">
-      <button id="prevButton">previous episode</button>
-      <button id="nextButton">next episode</button>
+    <details class="settings">
+      <summary aria-label="Settings">⚙</summary>
+      <div class="menu">
+        <label><input type="checkbox" id="themeToggle" />Light theme</label>
+        <label><input type="checkbox" id="themeTogglePink" />Pink theme</label>
+        <select id="fontSelect">
+          <option value="0">Segoe UI</option>
+          <option value="1">Cursive</option>
+          <option value="2">Comic Sans</option>
+        </select>
+        <button id="clearLocalStorageButton" class="quiet">clear saved data</button>
+        <button id="redirectButton" class="quiet">landing page</button>
       </div>
-    <button id="findButton" class="segoeUIfont">Find</button>
-    <iframe
-      id="showDisplay"
-      style="width: 100%; height: 500px"
-      frameborder="0"
-      referrerpolicy="no-referrer"
-      allowfullscreen
-    ></iframe>
-    <br>
-    <div>
-      <label><input type="checkbox" id="themeToggle" />Light Theme</label>
-      <label><input type="checkbox" id="themeTogglePink" />Pink Theme</label>
-    </div>
-    <select id="fontSelect" class="segoeUIfont">
-      <option id="fontOption1" value="0">Segoe UI</option>
-      <option id="fontOption2" value="1">Cursive</option>
-      <option id="fontOption3" value="2">comic sans</option>
-    </select>
-    <!-- git is a bitch sometimes bro -->
-    <br>
-    <button id="optionsButton" class="segoeUIfont">Quick Find</button>
-    <div id="quickFindOptionsDiv">
-      <h2 id="divchildshowtextparent">Suggestions: →</h2>
-      <div id="divchildshows"></div>
-    </div>
-    <br>
-    <textarea id="feedback" placeholder="Type your feedback, quick add suggestions and more here (emails are checked frequently)"></textarea>
-    <button id="sendFeedbackButton">send feedback</button>
-    <button id="clearLocalStorageButton" class="segoeUIfont">clear cookies</button>
-    <button id="permaAcknowledgeButton"> permanently acknowledge adblocker warning </button>
-  </body>
-  <footer id="pageFooter">
-  <a href="https://github.com/absurd-oliver/TLMP/commits/main/" target="_blank" style="text-decoration: none; color: inherit;">
-    <p id="footerText">
-      website made by <a class="repoLink" href="https://github.com/absurd-oliver/" target="_blank">absurdoliver</a> 
-      and hosted on github in <a class="repoLink" href="https://github.com/absurd-oliver/TLMP" target="_blank">this repository</a>
-    </p>
-  </a>
-</footer>
+    </details>
+  </header>
+
+  <main>
+    <section class="player">
+      <iframe id="showDisplay" title="player" referrerpolicy="no-referrer" allowfullscreen></iframe>
+      <div class="controls">
+        <div id="tvControls">
+          <label>Season <input type="number" id="seasonInput" min="1" /></label>
+          <label>Episode <input type="number" id="episodeInput" min="1" /></label>
+        </div>
+        <div id="prevNextButtons">
+          <button id="prevButton" class="quiet">‹ previous</button>
+          <button id="nextButton" class="quiet">next ›</button>
+        </div>
+      </div>
+      <p class="hint">Not working? Try “clear saved data” in settings.</p>
+    </section>
+    <h2>Shows</h2>
+    <div id="divchildshows" class="row"></div>
+    <h2>Movies</h2>
+    <div id="divchildmovies" class="row"></div>
+  </main>
+
+  <footer>
+    <textarea id="feedback" placeholder="Feedback or titles to add"></textarea>
+    <button id="sendFeedbackButton" class="quiet">send feedback</button>
+    <p>made by <a href="https://github.com/absurd-oliver/" target="_blank">absurdoliver</a> ·
+      <a href="https://github.com/absurd-oliver/TLMP" target="_blank">source</a></p>
+  </footer>
+</body>
 </html>
-
-

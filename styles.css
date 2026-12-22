@@ -52,211 +52,6 @@ body.light {
   --footer-color-hover: rgba(0, 0, 0, 0.07);
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: 48px 24px 64px;
-  gap: 16px;
-  min-height: 100vh;
-  font-family: "Segoe UI", system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.hidden { display: none; transition: transform 0.5s ease, opacity 0.5s ease;}
-
-.clickable { pointer-events: all; }
-
-.unclickable { pointer-events: none; }
-
-#dimOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 10;
-  pointer-events: none;
-}
-
-#adsWarning {
-  position: relative;
-  z-index: 11;
-  pointer-events: all;
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: 12px;
-  padding: 20px 28px;
-  text-align: center;
-  max-width: 480px;
-}
-
-#adsWarning p {
-  color: var(--text-color);
-  margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.segoeUIfont { font-family: "Segoe UI", system-ui, sans-serif; }
-.cursivefont { font-family: "cursiveGoogleFont", cursive; }
-.comicsansfont { font-family: "Comic Sans MS", "comicSansFont", cursive; }
-
-input[type="text"],
-input[type="password"],
-input[type="number"] {
-  padding: 10px 16px;
-  font-size: 15px;
-  font-family: inherit;
-  border-radius: 8px;
-  border: 1px solid var(--input-border);
-  width: 260px;
-  max-width: 85vw;
-  background-color: var(--input-bg);
-  color: var(--input-text);
-  outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="number"]:focus {
-  border-color: var(--input-border-focus);
-}
-
-input[type="text"]::placeholder,
-input[type="password"]::placeholder,
-input[type="number"]::placeholder {
-  color: var(--placeholder-color);
-}
-
-select {
-  color-scheme: dark;
-  background-color: #2c2c3e; /* solid instead of transparent */
-  padding: 9px 14px;
-  font-size: 13px;
-  font-family: inherit;
-  border-radius: 8px;
-  border: 1px solid var(--input-border);
-  width: 200px;
-  max-width: 85vw;
-  background-color: var(--input-bg);
-  color: var(--input-text);
-  outline: none;
-  transition: border-color 0.2s ease;
-  cursor: pointer;
-}
-
-option {
-  background-color: #2c2c3e;
-  color: #f0f0f0;
-}
-
-body.light select,
-body.pink select {
-  background-color: #f0f0f0;
-  color: #1a1a2e;
-  color-scheme: light;
-}
-
-body.light option,
-body.pink option {
-  background-color: #f0f0f0;
-  color: #1a1a2e;
-}
-
-select:focus { border-color: var(--input-border-focus); }
-
-#fontOption1 { font-family: "Segoe UI", sans-serif; }
-#fontOption2 { font-family: "cursiveGoogleFont"; }
-#fontOption3 { font-family: "comicSansFont", sans-serif; }
-
-button {
-  padding: 10px 26px;
-  font-size: 15px;
-  font-family: inherit;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  border: none;
-  border-radius: 8px;
-  background-color: var(--button-bg);
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-button:hover {
-  background-color: var(--button-hover);
-  transform: translateY(-1px);
-}
-
-button:active { transform: translateY(0); }
-
-button:disabled {
-  background-color: rgba(128, 128, 128, 0.25);
-  color: var(--text-muted);
-  cursor: not-allowed;
-  transform: none;
-}
-
-label {
-  font-size: 14px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  user-select: none;
-}
-
-span[style*="0.7em"] {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-iframe {
-  width: 100%;
-  max-width: 1000px;
-  height: 520px;
-  border-radius: 12px;
-  border: 1px solid var(--surface-border);
-  margin-top: 8px;
-  background: var(--surface);
-  box-shadow: 0 8px 32px var(--iframe-shadow);
-}
-
-#tvControls {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-#prevNextButtons {
-  display: flex;
-  gap: 10px;
-}
-
-#prevNextButtons button {
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 8px 18px;
-}
-
-#prevNextButtons button:hover {
-  background: var(--input-bg);
-  color: var(--text-color);
-}
-
 @font-face {
   font-family: "cursiveGoogleFont";
   src: url("fonts/static/EduNSWACTCursive-Regular.ttf") format("truetype");
@@ -271,118 +66,49 @@ iframe {
   font-style: normal;
 }
 
-img {
-  padding: 8px;
-  height: 35vh;
-  border-radius: 8px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  opacity: 0.9;
-}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-color); color: var(--text-color); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+.hidden { display: none !important; }
+.clickable { pointer-events: all; }
+.unclickable { pointer-events: none; }
+.segoeUIfont { font-family: "Segoe UI", system-ui, sans-serif; }
+.cursivefont { font-family: "cursiveGoogleFont", cursive; }
+.comicsansfont { font-family: "Comic Sans MS", "comicSansFont", cursive; }
 
-img:hover {
-  transform: translateY(-3px) scale(1.02);
-  opacity: 1;
-}
+input, select, textarea, button { font: inherit; border-radius: 8px; border: 1px solid var(--surface-border); padding: 8px 14px; }
+input, textarea, select { background: var(--input-bg); color: var(--input-text); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--button-bg); }
+option { background: var(--bg-color); color: var(--text-color); }
+button { background: var(--button-bg); color: white; cursor: pointer; }
+button:hover { background: var(--button-hover); }
+button.quiet { background: var(--surface); color: var(--text-color); }
+button:disabled { opacity: 0.4; cursor: wait; }
+label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+a { color: var(--button-bg); }
 
-@media (orientation: portrait) {
-  img { height: 15vh; }
-}
+header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 4vw; background: var(--bg-color); border-bottom: 1px solid var(--surface-border); }
+.brand { font-size: 22px; color: var(--button-bg); }
+.search { display: flex; gap: 8px; align-items: center; flex: 1; justify-content: flex-end; }
+#showInput { width: 100%; max-width: 320px; min-width: 0; }
+.settings { position: relative; }
+summary { list-style: none; cursor: pointer; font-size: 22px; }
+.menu { position: absolute; right: 0; display: flex; flex-direction: column; gap: 10px; width: 220px; padding: 14px; background: var(--bg-color); border: 1px solid var(--surface-border); border-radius: 12px; box-shadow: 0 8px 32px var(--iframe-shadow); }
 
-h2 {
-  background-color: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: 8px;
-  padding: 8px 18px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  cursor: pointer;
-  user-select: none;
-  transition: background-color 0.2s, color 0.2s;
-  width: auto;
-}
+main { padding: 24px 4vw; }
+.player { max-width: 1100px; margin: 0 auto; }
+iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.controls, #tvControls, #prevNextButtons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls { justify-content: space-between; margin-top: 12px; }
+#seasonInput, #episodeInput { width: 80px; }
+.hint { font-size: 12px; color: var(--text-muted); }
 
-h2:hover { color: var(--text-color); }
+h2 { font-size: 18px; margin: 28px 0 8px; }
+.row { display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 12px; scroll-snap-type: x proximity; }
+.row img { flex: 0 0 160px; width: 160px; height: 240px; object-fit: cover; border-radius: 8px; cursor: pointer; scroll-snap-align: start; transition: transform 0.2s; }
+.row img:hover { transform: scale(1.04); }
 
-#sendFeedbackButton,
-#permaAcknowledgeButton,
-#clearLocalStorageButton {
-  padding: 7px 14px;
-  font-size: 12px;
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
-  color: var(--text-muted);
-}
+#dimOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10; }
+#adsWarning { position: fixed; z-index: 11; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(440px, 92vw); padding: 20px; text-align: center; background: var(--bg-color); border-radius: 12px; pointer-events: all; }
 
-#sendFeedbackButton:hover,
-#permaAcknowledgeButton:hover,
-#clearLocalStorageButton:hover {
-  background: var(--input-bg);
-  color: var(--text-color);
-}
-
-textarea {
-  width: 50vw;
-  max-width: 600px;
-  min-height: 80px;
-  padding: 10px 14px;
-  font-size: 14px;
-  font-family: inherit;
-  border-radius: 8px;
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  color: var(--input-text);
-  outline: none;
-  resize: vertical;
-  transition: border-color 0.2s;
-}
-
-textarea:focus { border-color: var(--input-border-focus); }
-textarea::placeholder { color: var(--placeholder-color); }
-
-a { color: #4e8cff; text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-footer {
-  background-color: var(--footer-color);
-  border: 1px solid var(--surface-border);
-  width: 90vw;
-  max-width: 700px;
-  border-radius: 8px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--text-muted);
-  padding: 10px;
-  transition: background-color 0.3s ease, color 0.2s ease;
-}
-
-footer:hover {
-  background-color: var(--footer-color-hover);
-  color: var(--text-color);
-}
-
-.repoLink { color: #4e8cff; }
-
-#redirectButton {
-  padding: 7px 16px;
-  font-size: 13px;
-  background-color: #2a9d4e;
-}
-
-#redirectButton:hover { background-color: #228a41; }
-
-#divchildshowtextparent {
-  user-select: none;
-  width: 95vw;
-}
-
-#quickFindOptionsDiv.hidden { display: none; }
-
-#quickFindOptionsDiv {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 95vw;
-}
+footer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 4vw; font-size: 12px; color: var(--text-muted); }
+textarea { width: 100%; max-width: 600px; min-height: 70px; }

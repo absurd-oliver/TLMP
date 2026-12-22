@@ -4,7 +4,6 @@ import { applyTheme } from "./themes.js";
 import { applyFont, fontClasses } from "./fonts.js";
 import { play } from "./player.js";
 import { acknowledgeAdsWarning } from "./handleadswarning.js";
-import { toggleQuickFind } from "./quickfind.js"
 
 export function restoreState() {
   els.show.value = localStorage.getItem(KEYS.title) || "";
@@ -15,8 +14,6 @@ export function restoreState() {
   els.season.value = localStorage.getItem(KEYS.season) || "1";
   els.episode.value = localStorage.getItem(KEYS.episode) || "1";
 
-  if (localStorage.getItem(KEYS.shows) === "false") els.shows.classList.add("hidden"); else els.showsBtn.textContent = 'Suggestions: ↓';
-  if (localStorage.getItem(KEYS.quickFind) === "false") els.quickFind.classList.add("hidden");
 
   const theme = localStorage.getItem(KEYS.theme);
   applyTheme(theme);
