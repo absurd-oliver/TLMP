@@ -8,5 +8,4 @@ export const EMAILJS = {
 export const KEYS = {
   font: "font", theme: "theme", title: "lastTitle", isMovie: "lastIsMovie",
   season: "lastSeason", episode: "lastEpisode", ack: "permaAknow",
-  quickFind: "quickFindShown", shows: "showsShown",
 };

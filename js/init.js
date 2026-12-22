@@ -6,7 +6,6 @@ import { initFonts } from "./fonts.js";
 import { restoreState, clearStorage } from "./storage.js";
 import { play } from "./player.js";
 import "./feedback.js";
-import { toggleQuickFind } from "./quickfind.js";
 import {
   acknowledgeAdsWarning,
   permanentlyAcknowledgeAdsWarning
@@ -33,7 +32,6 @@ window.addEventListener("DOMContentLoaded", () => {
   restoreState();
 
   document.getElementById("findButton").addEventListener("click", play);
-  document.getElementById("optionsButton").addEventListener("click", toggleQuickFind);
 
   /* Next / Previous Buttons */
   const elems = getTvControlsElems(); 

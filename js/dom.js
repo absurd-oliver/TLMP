@@ -12,9 +12,8 @@ export const els = {
   themeLight: $("themeToggle"),
   themePink: $("themeTogglePink"),
 
-  quickFind: $("quickFindOptionsDiv"),
   shows: $("divchildshows"),
-  showsBtn: $("divchildshowtextparent"),
+  movies: $("divchildmovies"),
 
   fontSelect: $("fontSelect"),
 };
