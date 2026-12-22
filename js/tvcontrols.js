@@ -1,5 +1,5 @@
 import { els } from "./dom.js";
-import { start } from "./player.js";
+import { play, omdb } from "./player.js";
 
 export const getTvControlsElems = () => ({
   prev: document.getElementById("prevButton"),
@@ -36,7 +36,7 @@ export async function episodeChange(event) {
 
   if (episodeChanged) {
     setTimeout(() => {
-      start();
+      play();
       if(!maxorminEpreached) currentTargetElement.disabled = false;
     }, 100);
   } else if (maxorminEpreached) {
@@ -45,17 +45,8 @@ export async function episodeChange(event) {
 }
 
 async function episodesAmount(title, season) {
-    const apiKey = "d0004590";
-    const apiRes = await fetch(
-        `https://www.omdbapi.com/?apikey=${apiKey}&t=${encodeURIComponent(title)}&Season=${season}`
-    );
-    
-    const data = await apiRes.json();
-
-    if (data.Response === "True" && data.Episodes) {
-        return data.Episodes.length;
-    } else {
-        console.error("API Error or no episodes found:", data.Error || "Unknown error");
-        return 0;
-    }
+  const data = await omdb({ t: title, Season: season });
+  if (data.Response === "True" && data.Episodes) return data.Episodes.length;
+  console.error("API Error or no episodes found:", data.Error || "Unknown error");
+  return 0;
 }

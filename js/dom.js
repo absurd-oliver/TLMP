@@ -14,7 +14,6 @@ export const els = {
 
   quickFind: $("quickFindOptionsDiv"),
   shows: $("divchildshows"),
-  movies: $("divchildmovies"),
   showsBtn: $("divchildshowtextparent"),
 
   fontSelect: $("fontSelect"),

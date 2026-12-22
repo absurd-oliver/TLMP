@@ -1,9 +1,10 @@
+import { KEYS } from "./config.js";
 import { els } from "./dom.js";
 
 export function applyTheme(theme) {
   document.body.classList.remove("light", "pink");
   if (theme) document.body.classList.add(theme);
-  localStorage.setItem("theme", theme || "");
+  localStorage.setItem(KEYS.theme, theme || "");
 }
 
 export function initThemes() {

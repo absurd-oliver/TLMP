@@ -4,7 +4,8 @@ import { initThemes } from "./themes.js";
 import { initQuickFind } from "./quickfind.js";
 import { initFonts } from "./fonts.js";
 import { restoreState, clearStorage } from "./storage.js";
-import { start, quickFindMedia } from "./player.js";
+import { play } from "./player.js";
+import "./feedback.js";
 import { toggleQuickFind } from "./quickfind.js";
 import {
   acknowledgeAdsWarning,
@@ -17,7 +18,7 @@ document.addEventListener("keydown", (e) => {
     e.key === "Enter" &&
     e.target.matches("#showInput, #seasonInput, #episodeInput")
   ) {
-    start();
+    play();
   }
 });
 
@@ -31,6 +32,9 @@ window.addEventListener("DOMContentLoaded", () => {
   initFonts();
   restoreState();
 
+  document.getElementById("findButton").addEventListener("click", play);
+  document.getElementById("optionsButton").addEventListener("click", toggleQuickFind);
+
   /* Next / Previous Buttons */
   const elems = getTvControlsElems(); 
   
@@ -41,16 +45,6 @@ window.addEventListener("DOMContentLoaded", () => {
       console.error("Previous or Next buttons not found in HTML!");
   }
 });
-
-/* expose for inline HTML handlers */
-window.start = start;
-window.quickFind = toggleQuickFind;
-
-window.quickFindMediaShows = (title) =>
-  quickFindMedia(title, false);
-
-window.quickFindMediaMovies = (title) =>
-  quickFindMedia(title, true);
 
 document.addEventListener("DOMContentLoaded", () => {
   const acknowledgeBtn = document.querySelector("#adsWarning button");

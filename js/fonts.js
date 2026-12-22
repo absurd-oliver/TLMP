@@ -1,3 +1,4 @@
+import { KEYS } from "./config.js";
 import { els } from "./dom.js";
 
 export const fontClasses = [
@@ -11,7 +12,7 @@ export function applyFont(font) {
     el.classList.remove(...fontClasses)
   );
   document.body.classList.add(font);
-  localStorage.setItem("font", font);
+  localStorage.setItem(KEYS.font, font);
 }
 
 export function initFonts() {

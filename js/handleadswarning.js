@@ -1,3 +1,4 @@
+import { KEYS } from "./config.js";
 import { applyFont } from "./fonts.js";
 
 export function acknowledgeAdsWarning() {
@@ -10,12 +11,12 @@ export function acknowledgeAdsWarning() {
   document.body.classList.remove("unclickable");
   document.body.classList.add("clickable");
 
-  const font = localStorage.getItem("font") || "segoeUIfont";
+  const font = localStorage.getItem(KEYS.font) || "segoeUIfont";
   applyFont(font);
 }
 
 export function permanentlyAcknowledgeAdsWarning() {
-  if (localStorage.getItem("permaAknow") === "true") {
+  if (localStorage.getItem(KEYS.ack) === "true") {
     acknowledgeAdsWarning();
     return;
   }
@@ -25,7 +26,7 @@ export function permanentlyAcknowledgeAdsWarning() {
   );
 
   if (ans) {
-    localStorage.setItem("permaAknow", "true");
+    localStorage.setItem(KEYS.ack, "true");
     acknowledgeAdsWarning();
   }
 }

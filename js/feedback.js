@@ -1,3 +1,7 @@
+import { EMAILJS } from "./config.js";
+
+emailjs.init({ publicKey: EMAILJS.publicKey });
+
 function addToQuickFind() {
     document.getElementById("sendFeedbackButton").classList.add('hidden');
     const name = 'TLMP feedback';
@@ -16,7 +20,7 @@ function addToQuickFind() {
         message: message
     };
 
-    emailjs.send("service_h1t6bl8", "template_b2j91g6", templateParams).then(
+    emailjs.send(EMAILJS.service, EMAILJS.template, templateParams).then(
         (response) => {
             console.log("Feedback sent successfully!", response.status, response.text);
             alert("Thank you for your feedback!");
@@ -30,3 +34,4 @@ function addToQuickFind() {
         });
 }
 
+document.getElementById("sendFeedbackButton").addEventListener("click", addToQuickFind);
