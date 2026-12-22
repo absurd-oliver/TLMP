@@ -377,6 +377,8 @@ footer:hover {
   width: 95vw;
 }
 
+#quickFindOptionsDiv.hidden { display: none; }
+
 #quickFindOptionsDiv {
   display: flex;
   flex-direction: column;

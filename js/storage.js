@@ -1,4 +1,4 @@
-import { els } from "./dom.js";
+import { els, setMode } from "./dom.js";
 import { applyTheme } from "./themes.js";
 import { applyFont, fontClasses } from "./fonts.js";
 import { start } from "./player.js";
@@ -9,17 +9,18 @@ export function restoreState() {
   els.show.value = localStorage.getItem("lastTitle") || "";
 
   const isMovie = localStorage.getItem("lastIsMovie") === "true";
-  els.mode.checked = isMovie;
-  els.tvControls.style.display = isMovie ? "none" : "block";
+  setMode(isMovie);
 
-  els.season.value = localStorage.getItem("lastSeason") || "";
-  els.episode.value = localStorage.getItem("lastEpisode") || "";
+  els.season.value = localStorage.getItem("lastSeason") || "1";
+  els.episode.value = localStorage.getItem("lastEpisode") || "1";
 
   if (localStorage.getItem("showsShown") === "false") els.shows.classList.add("hidden"); else els.showsBtn.textContent = 'Suggestions: ↓';
   if (localStorage.getItem("quickFindShown") === "false") els.quickFind.classList.add("hidden");
 
   const theme = localStorage.getItem("theme");
   applyTheme(theme);
+  els.themeLight.checked = theme === "light";
+  els.themePink.checked = theme === "pink";
 
   const font = localStorage.getItem("font") || "segoeUIfont";
   applyFont(font);

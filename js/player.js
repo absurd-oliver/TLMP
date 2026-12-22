@@ -1,4 +1,4 @@
-import { els } from "./dom.js";
+import { els, setMode } from "./dom.js";
 
 export async function fetchImdbID(title, isMovie) {
   const apiKey = "d0004590";
@@ -30,8 +30,8 @@ export async function start() {
       els.iframe.src = `https://vsembed.ru/embed/movie?imdb=${imdbID}&t=${timestamp}`;
       document.title = `${title} on TLMP`;
     } else {
-      const season = els.season.value || 1;
-      const episode = els.episode.value || 1;
+      const season = els.season.value || "1";
+      const episode = els.episode.value || "1";
 
       localStorage.setItem("lastSeason", season);
       localStorage.setItem("lastEpisode", episode);
@@ -56,8 +56,7 @@ export async function quickFindMedia(title, isMovie) {
   const t = Date.now();
 
   els.show.value = title;
-  els.mode.checked = isMovie;
-  els.tvControls.style.display = isMovie ? "none" : "block";
+  setMode(isMovie);
 
   if (!isMovie) {
     els.season.value = 1;

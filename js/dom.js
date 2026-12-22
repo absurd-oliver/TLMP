@@ -19,3 +19,10 @@ export const els = {
 
   fontSelect: $("fontSelect"),
 };
+
+export function setMode(isMovie) {
+  els.mode.checked = isMovie;
+  const display = isMovie ? "none" : ""; // "" falls back to the stylesheet
+  els.tvControls.style.display = display;
+  els.prevnextbuttons.style.display = display;
+}

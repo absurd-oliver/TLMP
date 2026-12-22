@@ -1,4 +1,4 @@
-import { els } from "./dom.js";
+import { els, setMode } from "./dom.js";
 import { getTvControlsElems, episodeChange } from "./tvcontrols.js";
 import { initThemes } from "./themes.js";
 import { initQuickFind } from "./quickfind.js";
@@ -22,10 +22,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* Mode toggle */
-els.mode.addEventListener("change", () => {
-  els.tvControls.style.display = els.mode.checked ? "none" : "block";
-  els.prevnextbuttons.style.display = els.mode.checked ? "none" : "block";
-});
+els.mode.addEventListener("change", () => setMode(els.mode.checked));
 
 /* Init */
 window.addEventListener("DOMContentLoaded", () => {
