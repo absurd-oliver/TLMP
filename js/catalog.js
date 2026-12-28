@@ -20,5 +20,5 @@ export const catalog = [
   { title: "How to Train Your Dragon: The Hidden World", type: "movie", label: "How to Train Your Dragon: The Hidden World", poster: "movieimages/httyd3poster.jpg" },
   { title: "mickey 17", type: "movie", label: "mickey 17", poster: "movieimages/mickey17poster.jpg" },
   { title: "bring her back", type: "movie", label: "bring her back", poster: "movieimages/bringherbackposter.jpeg" },
-  { title: "editshii", type: "movie", label: "bring her back", poster: "movieimages/bringherbackposter.jpeg", imdbId: "tt35538033" },
+  { title: "resident evil", type: "movie", label: "resident evil", poster: "movieimages/residentevil.jpg", imdbId: "tt35538033" },
 ];
